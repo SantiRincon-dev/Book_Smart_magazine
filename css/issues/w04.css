@@ -1,5 +1,5 @@
 /* ============================================================
-   WEEK 04: THE NEWSPAPER   (History, sage)
+   WEEK 04: THE NEWSPAPER   (Tech & Internet, sage)
    Payphones and the old-vs-new matchups. The students' infographic is a
    newspaper page (blackletter title, double rules, black label boxes), so the
    body of this issue speaks newspaper, in two parts that never share a screen:
@@ -16,7 +16,7 @@
      by tools/make-issue-fonts.py).
    - The vote sheet is PAPER: color-scheme: light on it makes every token inside
      resolve to its day value, so it stays in the day edition on a dark page.
-     It is printed in two inks: graphite and the History sage (the spot colour:
+     It is printed in two inks: graphite and the Tech & Internet sage (the spot colour:
      the sheet's top line, the label boxes, the marks, the leader, the count).
    - A ballot: a box to mark per option (an X appears on the one YOU voted for), the
      share drawn as a printed bar, and a photo printed in black and white that

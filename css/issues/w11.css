@@ -1,9 +1,10 @@
 /* ============================================================
-   WEEK 11: PHOTO GALLERY   (Education, indigo)
+   WEEK 11: PHOTO GALLERY & A STOLEN PAINTING   (Visual Arts, plum)
    Task 1 of Session 11: the eight favourite photos the students took around
-   campus, and a vote for the favourite. The students wrote no text, so the page
-   is the photos and nothing else: a heading, one line of instructions, the
-   photos, and a button under each.
+   campus, and a vote for the favourite. The students wrote no text for them, so
+   that part is the photos and nothing else: a heading, one line of instructions,
+   the photos, and a button under each. Task 2 (the stolen painting) follows it:
+   the painting and the news report (see the last block of this file).
 
    - THE PHOTOS ARE THE STUDENTS' OWN, so each keeps its real proportions (--ar,
      set on the <li>): 16:9, 9:16 and 3:4, never cropped, never enlarged past
@@ -17,7 +18,7 @@
    - THE VOTE is Week 04's poll (js/article.js, initPolls) and its .vote button,
      under each photo: one favourite per reader, shared live (js/live.js). The
      photo you chose carries a star and a firm outline (.is-mine); the readers'
-     favourite takes the section's indigo (.is-leading). A tie has no favourite.
+     favourite takes the section's plum (.is-leading). A tie has no favourite.
    - Press a photo to open it whole in the lightbox (initLightbox).
 
    What stays as in every issue: the standard header (numeral, rule, title
@@ -139,6 +140,60 @@
   content: "\2605\00a0";
   content: "\2605\00a0" / "";
   color: var(--hue);
+}
+
+/* ---------- Task 2: the stolen painting ----------
+   The painting the students generated (452x808, a screenshot: shown at its own
+   size, never enlarged) in the standard frame, and the news report they wrote
+   beside it. From 62rem on (the gallery's own breakpoint; the 478 px frame leaves the
+   text too narrow before that) they sit side by side, the report centred against the
+   tall picture; below that they stack, the picture first. The heading takes the
+   same hue rule as the gallery's. */
+[data-issue="w11"] .prose > h2#stolen {
+  margin-block: var(--space-9) 0;
+  padding-block-start: var(--space-4);
+  border-block-start: var(--rule-accent) solid var(--hue);
+}
+[data-issue="w11"] .prose > h2#stolen + .wide { margin-block: var(--space-6) 0; }
+
+[data-issue="w11"] .theft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-7);
+}
+[data-issue="w11"] .theft__figure {
+  flex: 0 1 auto;
+  width: calc(452px + var(--mat) * 2 + var(--hairline) * 2);   /* the file's width + its frame */
+  max-width: 100%;
+  margin: 0;
+  padding: var(--mat);
+  background-color: var(--c-surface);
+  border: var(--hairline) solid var(--c-line);
+  border-block-start: var(--rule-accent) solid var(--hue);
+  box-shadow: inset 0 1px 0 var(--c-edge);
+}
+[data-issue="w11"] .theft__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+[data-issue="w11"] .theft__report {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 34rem;
+}
+[data-issue="w11"] .theft__report p {
+  margin: 0;
+  font-size: var(--fs-md);
+  line-height: var(--lh-snug);
+}
+@media (max-width: 61.99rem) {
+  [data-issue="w11"] .theft {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-6);
+  }
+  [data-issue="w11"] .theft__figure { align-self: flex-start; }
 }
 
 } /* @layer pages */

@@ -21,15 +21,17 @@
   /**
    * SECTIONS is also generated everywhere it is shown. The key is what an
    * article's `section` field holds and what the colour system hangs on
-   * ([data-section="<key>"] in css/base/tokens.css). A fifth section is: one
+   * ([data-section="<key>"] in css/base/tokens.css). A seventh section is: one
    * line here, one colour token and one line of CSS. No HTML file ever names
    * a category.
    */
   var SECTIONS = {
-    'current-events': { label: 'Current Events' },
-    politics:         { label: 'Politics' },
-    education:        { label: 'Education' },
-    history:          { label: 'History' }
+    'film-tv':        { label: 'Film & TV' },
+    music:            { label: 'Music' },
+    literature:       { label: 'Literature' },
+    'visual-arts':    { label: 'Visual Arts' },
+    society:          { label: 'Society' },
+    'tech-internet':  { label: 'Tech & Internet' }
   };
 
   /**
@@ -41,7 +43,7 @@
    * nothing else needs editing; a typo in an issue's `tags` is reported in the
    * browser's console (see the end of this file).
    *
-   * Sections (above) are the four big areas and set an issue's colour; tags are
+   * Sections (above) are the six big areas and set an issue's colour; tags are
    * the finer grain and have no colour of their own. A tag never repeats the
    * issue's own section (an issue in History is not also tagged "History").
    * The groups below are only for the editor's eye: the archive orders its
@@ -56,7 +58,6 @@
     'cultural-reportage':  { label: 'Cultural Reportage' },
     'visual-essay':        { label: 'Visual Essay' },
     comics:                { label: 'Comics' },
-    literature:            { label: 'Literature' },
     thriller:              { label: 'Thriller' },
     poetry:                { label: 'Poetry' },
     interactive:          { label: 'Interactive' },     // the reader can vote, tick, like or press play
@@ -66,11 +67,8 @@
     publicity:             { label: 'Publicity' },
     culture:               { label: 'Culture' },
     'pop-culture':         { label: 'Pop Culture' },
-    music:                 { label: 'Music' },
-    'internet-culture':    { label: 'Internet Culture' },
     'urban-life':          { label: 'Urban Life' },
     labor:                 { label: 'Labor' },
-    technology:            { label: 'Technology' },
     archival:              { label: 'Archival' },
     'university-life':     { label: 'University Life' }
   };
@@ -94,8 +92,13 @@
 
   /**
    * One object per issue. Fields:
-   *   id, week, title, kicker, section, author, date (ISO), readingTime, tags,
-   *   excerpt, url                        required
+   *   id, week, title, kicker, section, author, date (ISO), tags,
+   *   url                                 required
+   *   (no `readingTime`: the estimated minutes beside the date on a tile were
+   *   removed on 2026-12-02; they were the editor's guess, not the students'.)
+   *   (no `excerpt`: the line of text under a tile's title was removed on
+   *   2026-12-02 because the students did not write it. A tile only shows a
+   *   deck if an entry has one, so add it only with the students' own words.)
    *   tags                                a list of keys of TAGS above, as many as
    *                                       fit (shown in the header and filterable
    *                                       in the archive)
@@ -117,15 +120,13 @@
       week:    12,
       title:   'Campus Stereotypes',                  // not the students': their folder has no title (the task only asks for two images)
       kicker:  'Two Types of People',
-      section: 'politics',
+      section: 'society',
       author:  'Editorial Board',
       date:    '2026-11-19',
-      readingTime: 1,
       tags:    ['humor', 'satire', 'university-life', 'visual-essay'],
       keywords: ['stereotypes', 'types of people', 'groups', 'university', 'students', 'skaters', 'skateboard', 'skating',
                  'cyt', 'daily grinder', 'grinder', 'gym', 'training', 'basketball', 'sports', 'joggers', 'sneakers',
                  'headphones', 'smartwatch', 'tank top', 'clothes', 'accessories', 'fashion', 'rap'],
-      excerpt: 'Two types of people found at the university, drawn and described: the CyT skaters and The Daily Grinder.',
       cover:   'assets/img/articles/w12-cover.webp',   // the two pieces side by side at one height (tools/w12-images.py)
       thumb:   'assets/img/articles/thumbs/w12-cover.webp',
       coverW:  1117, coverH: 710,
@@ -135,16 +136,16 @@
     {
       id:      '2026-w11-photo-gallery',
       week:    11,
-      title:   'Photo Gallery',                       // not the students': their folder has no title; it changes when Task 2 joins
-      kicker:  'Around Campus',
-      section: 'education',
+      title:   'Photo Gallery & a Stolen Painting',   // not the students': their folder has no title (Task 1 = the gallery, Task 2 = the painting)
+      kicker:  'A Gallery and a Theft',
+      section: 'visual-arts',
       author:  'Editorial Board',
       date:    '2026-11-12',
-      readingTime: 1,
       tags:    ['visual-essay', 'university-life', 'interactive'],
       keywords: ['photos', 'photography', 'gallery', 'campus', 'university', 'favourite', 'favorite', 'vote',
-                 'trees', 'lawn', 'sun', 'leaves', 'flower', 'mural', 'trombone', 'saxophone', 'sunset', 'lens flare'],
-      excerpt: 'Eight photos taken around campus, and a vote for the readers\' favourite.',
+                 'trees', 'lawn', 'sun', 'leaves', 'flower', 'mural', 'trombone', 'saxophone', 'sunset', 'lens flare',
+                 'painting', 'stolen', 'theft', 'louvre', 'museum', 'news report', 'ancient monument', 'mUNoment',
+                 'aurelio vespera', 'artist', 'art', 'police', 'crime'],
       cover:   'assets/img/articles/w11-photo-1.webp',   // photo 1 of the gallery (session 11)
       thumb:   'assets/img/articles/thumbs/w11-photo-1.webp',
       coverW:  1280, coverH: 720,
@@ -156,15 +157,13 @@
       week:    10,
       title:   'Do Not Open',                         // invented by the editor: the students' file has no title
       kicker:  'A Short Story',
-      section: 'politics',
+      section: 'literature',
       author:  'Editorial Board',
       date:    '2026-11-06',
-      readingTime: 2,
-      tags:    ['literature', 'thriller', 'visual-essay'],
+      tags:    ['thriller', 'visual-essay'],
       keywords: ['short story', 'story', 'fiction', 'thriller', 'mystery', 'envelope', 'letter', 'warning',
                  'bruce johnson', 'samantha anderson', 'seattle', 'dollar store', 'cashier', 'university of washington',
                  'inversion', 'cards', 'characters', 'rain'],
-      excerpt: 'A short story about Bruce Johnson, Samantha Anderson and an envelope that says do not open, with the two character cards and the picture made for it.',
       cover:   'assets/img/articles/w10-do-not-open.webp',   // the story's own picture (session 10)
       thumb:   'assets/img/articles/thumbs/w10-do-not-open.webp',
       coverW:  1408, coverH: 768,
@@ -176,14 +175,12 @@
       week:    9,
       title:   'Haikus & a Fifty-Word Story',
       kicker:  'Short Forms',
-      section: 'current-events',
+      section: 'literature',
       author:  'Editorial Board',
       date:    '2026-10-28',
-      readingTime: 2,
-      tags:    ['poetry', 'literature', 'visual-essay'],
+      tags:    ['poetry', 'visual-essay'],
       keywords: ['haiku', 'haikus', 'poetry', 'story', 'fifty-word story', '50-word story', 'flash fiction',
                  'inversion', 'thank you', 'night', 'rain', 'moonlight', 'melancholic cage'],
-      excerpt: 'Two haikus and a fifty-word story called “Thank you”, each with the picture that goes with it.',
       cover:   'assets/img/articles/w09-cover.png',   // the issue's three pictures (tools/w09-cover.html)
       thumb:   'assets/img/articles/thumbs/w09-cover.webp',
       coverW:  1278, coverH: 757,
@@ -195,11 +192,10 @@
       week:    8,
       title:   'Book Smart Recommends',
       kicker:  'Heart Songs & Our Playlist',
-      section: 'history',
+      section: 'music',
       author:  'Editorial Board',
       date:    '2026-10-21',
-      readingTime: 3,
-      tags:    ['music', 'confessions', 'pop-culture', 'interactive'],
+      tags:    ['confessions', 'pop-culture', 'interactive'],
       keywords: ['music', 'songs', 'playlist', 'heart songs', 'lyrics', 'one more time', 'daft punk', 'sun a shine',
                  'elkin robinson', 'beautiful day', 'u2', 'if we have each other', 'alec benjamin',
                  'smalltown boy', 'bronski beat', 'amerika', 'rammstein', 'love me not', 'ravyn lenae',
@@ -212,7 +208,6 @@
                  'my chemical romance', 'billie jean', 'michael jackson', 'radio ga ga', 'queen',
                  'we are young', 'fun', 'janelle monae', 'the reason', 'hoobastank', 'losing my religion', 'rem',
                  'stairway to heaven', 'led zeppelin', 'what ive done', 'linkin park', 'hey jude', 'the beatles'],
-      excerpt: 'Four songs chosen for their lyrics, each with the verse we love and why, and Book Smart Recommends, a playlist of 33 songs you can play right here.',
       cover:   'assets/img/articles/w08-cover.png',   // the playlist's own cover (session 8, task 2)
       thumb:   'assets/img/articles/thumbs/w08-cover.webp',
       coverW:  911, coverH: 882,
@@ -224,17 +219,15 @@
       week:    7,
       title:   'Our Top 5s',
       kicker:  'Four Top 5s',
-      section: 'education',
+      section: 'film-tv',
       author:  'Editorial Board',
       date:    '2026-10-14',
-      readingTime: 3,
       tags:    ['film-critique', 'pop-culture', 'opinion', 'interactive'],
       keywords: ['top 5', 'movies', 'series', 'soundtrack', 'plot twist', 'who am i', 'anne hathaway', 'bruce willis',
                  'taxi driver', 'requiem for a dream', 'interstellar', 'apocalypse now', 'pulp fiction',
                  'godfather', 'harry potter', 'lord of the rings', 'jurassic park', 'terminator',
                  'star wars', 'rocky', 'halo', 'pirates of the caribbean',
                  'seven', 'twelve monkeys', 'the sixth sense', 'fight club', 'parasite'],
-      excerpt: 'Four top 5s about movies and series (standalone movies, series, soundtracks and plot twists), a vote for your own number one in each, and two Who am I? riddles.',
       cover:   'assets/img/articles/w07-cover.png',   // four of the issue's own stills (tools/w07-cover.html)
       thumb:   'assets/img/articles/thumbs/w07-cover.webp',
       coverW:  1100, coverH: 1000,
@@ -246,13 +239,11 @@
       week:    6,
       title:   'Movie Clichés',
       kicker:  'Overrated & Underrated',
-      section: 'current-events',
+      section: 'film-tv',
       author:  'Editorial Board',
       date:    '2026-10-07',
-      readingTime: 3,
       tags:    ['film-critique', 'pop-culture', 'opinion', 'interactive'],
       keywords: ['movies', 'clichés', 'hollywood', 'overrated', 'underrated', 'fast and furious', 'robert pattinson'],
-      excerpt: 'Ten Hollywood clichés, plus one overrated series, Fast and Furious, and one underrated actor, Robert Pattinson.',
       cover:   'assets/img/articles/w06-movie-posters.png',
       thumb:   'assets/img/articles/thumbs/w06-movie-posters.webp',
       coverW:  887, coverH: 697,
@@ -264,13 +255,11 @@
       week:    5,
       title:   'But at Least…',
       kicker:  'Comic Strips',
-      section: 'politics',
+      section: 'visual-arts',
       author:  'Editorial Board',
       date:    '2026-09-30',
-      readingTime: 2,
       tags:    ['comics', 'visual-essay', 'humor', 'satire', 'university-life'],
       keywords: ['comic strips', 'comics', 'politics', 'university life', 'daily life'],
-      excerpt: 'Three comic strips on the theme “I’ve done a lot of stuff in my life I’m not proud of, but at least…”.',
       cover:   'assets/img/articles/w05-cover.png',   // built from the three strips (tools/w05-cover.html)
       thumb:   'assets/img/articles/thumbs/w05-cover.webp',
       coverW:  1600, coverH: 1000,
@@ -282,13 +271,11 @@
       week:    4,
       title:   'Payphones & Old vs. New',
       kicker:  'Infographic & Vote',
-      section: 'history',
+      section: 'tech-internet',
       author:  'Editorial Board',
       date:    '2026-09-23',
-      readingTime: 2,
-      tags:    ['technology', 'archival', 'urban-life', 'pop-culture', 'interactive'],
+      tags:    ['archival', 'urban-life', 'pop-culture', 'interactive'],
       keywords: ['payphones', 'infographic', 'old vs new', 'poll'],
-      excerpt: 'A newspaper-style infographic on public payphones, plus seven old-vs-new matchups you can vote on.',
       cover:   'assets/img/articles/w04-payphones-infographic.png',
       thumb:   'assets/img/articles/thumbs/w04-payphones-infographic.webp',
       coverW:  800, coverH: 1392,
@@ -301,13 +288,11 @@
       week:    3,
       title:   'Three Brands, Three Ads',
       kicker:  'Creative Advertising',
-      section: 'politics',
+      section: 'visual-arts',
       author:  'Editorial Board',
       date:    '2026-09-16',
-      readingTime: 2,
       tags:    ['publicity', 'satire', 'media-critique'],
       keywords: ['advertising', 'branding', 'aguapanela', 'arturo calle', 'ramo'],
-      excerpt: 'Three original print-ad concepts for three real brands: Aguapanela, Arturo Calle and Ramo, each built around its own headline and image.',
       cover:   'assets/img/articles/w03-arturo-calle-ad.png',
       thumb:   'assets/img/articles/thumbs/w03-arturo-calle-ad.webp',
       coverW:  1088, coverH: 598,
@@ -319,13 +304,11 @@
       week:    2,
       title:   'Minutes Sellers & Moto-Taxis',
       kicker:  'Uncommon Colombian Jobs',
-      section: 'current-events',
+      section: 'society',
       author:  'Editorial Board',
       date:    '2026-09-09',
-      readingTime: 3,
       tags:    ['urban-life', 'labor', 'cultural-reportage'],
       keywords: ['colombia', 'work culture', 'minutero', 'mototaxi'],
-      excerpt: 'The minute seller is an informal vendor who provides public phone calls to people. The MOTO-TAXI is an informal transport job for people who need to move quickly in short distances.',
       cover:   'assets/img/articles/w02-bicitaxi.jpg',
       thumb:   'assets/img/articles/thumbs/w02-bicitaxi.webp',
       coverW:  635, coverH: 635,
@@ -337,13 +320,11 @@
       week:    1,
       title:   'I Was Today Years Old',
       kicker:  'Internet & Everyday Wonder',
-      section: 'education',
+      section: 'tech-internet',
       author:  'Editorial Board',
       date:    '2026-09-02',        // ISO format, so it sorts without parsing
-      readingTime: 5,
-      tags:    ['internet-culture', 'confessions', 'humor', 'interactive'],
+      tags:    ['confessions', 'humor', 'interactive'],
       keywords: ['social media', 'internet', 'hashtags'],
-      excerpt: 'Ten small collapses of certainty, collected from the corner of the internet where everyone finds out everything ten years late.',
       cover:   'assets/img/articles/w01-cover.png',   // built from three of the article's own posts (tools/w01-cover.html)
       thumb:   'assets/img/articles/thumbs/w01-cover.webp',
       coverW:  1600, coverH: 1000,
@@ -354,10 +335,10 @@
     // ---- Template for the next assignment: copy, uncomment, fill in ----
     // {
     //   id: '2026-w13-slug', week: 13, title: '', kicker: '',
-    //   section: 'politics',       // a key of SECTIONS above
-    //   author: '', date: '2026-11-26', readingTime: 4,
+    //   section: 'society',        // a key of SECTIONS above
+    //   author: '', date: '2026-11-26',
     //   tags: ['opinion', 'humor'],   // keys of TAGS above: three to five
-    //   excerpt: '', cover: '', coverAlt: '',
+    //   cover: '', coverAlt: '',
     //   url: 'articles/2026-w13-slug.html'
     //   // optional: thumb, coverW, coverH, coverPosition (see the list above)
     // }

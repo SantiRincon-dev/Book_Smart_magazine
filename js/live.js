@@ -220,8 +220,8 @@
     watchers.forEach(function (w) { if (w.start && api && live.status !== 'off') w.start(api); });
   }
 
-  // Everything marked [data-live-note] ("shared with every reader, live") is only
-  // true while the real numbers are arriving.
+  // Everything marked [data-live-note] (today only W06's "N readers have ticked at
+  // least one") is only shown while the real numbers are arriving.
   live.onStatus(function (status) {
     BS.$$('[data-live-note]').forEach(function (node) { node.hidden = status !== 'online'; });
     document.documentElement.setAttribute('data-live', status);

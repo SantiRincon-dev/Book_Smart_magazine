@@ -1,5 +1,5 @@
 /* ============================================================
-   WEEK 01: THE ALMANAC   (Education, indigo)
+   WEEK 01: THE ALMANAC   (Tech & Internet, sage)
    "I was today years old": ten posts, each one a belief that fell, dated
    anywhere between 2008 and 2026. An almanac is a book of dates, so the wall
    becomes one: the posts are grouped by year, oldest first, and every year is a
@@ -151,8 +151,7 @@
   [data-issue="w01"] .almanac__label { position: static; }
 }
 
-/* The note that the numbers beside the heart and the arrows are real (shown by
-   js/live.js only while they are arriving). */
+/* The line that says how to like or repost a post (always shown). */
 [data-issue="w01"] .live-note {
   max-width: 62ch;
   padding-inline-start: var(--space-3);

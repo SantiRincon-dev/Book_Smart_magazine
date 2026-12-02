@@ -61,10 +61,12 @@ text is bone, the day text is graphite) and nothing is a block of solid colour.
 | Hairlines | `#36363c` | `#cdcdc8` |
 | Control borders | `#74747c` | `#7a7a82` |
 | Text (soft, muted) | Bone `#e9e5da` (`#cbc7bc`, `#a29e94`) | Carbon `#18181a` (`#35353b`, `#5a5a62`) |
-| Politics | Terracotta `#d28a70` | `#94412c` |
-| History | Sage `#9db79a` | `#44603f` |
-| Education | Indigo `#9aa3dc` | `#3a4a96` |
-| Current Events | Ochre `#cca35c` | `#725311` |
+| Film & TV | Petrol blue `#86c0c6` | `#1f5f66` |
+| Music | Indigo `#9aa3dc` | `#3a4a96` |
+| Literature | Terracotta `#d28a70` | `#94412c` |
+| Visual Arts | Plum `#d39cc6` | `#7b3a69` |
+| Society | Ochre `#cca35c` | `#725311` |
+| Tech & Internet | Sage `#9db79a` | `#44603f` |
 
 Each hue has a light tone for the night edition and a deep tone for the day
 edition: the same colour, re-tuned so it stays legible on its own canvas.
@@ -106,25 +108,29 @@ There is one rule, and it is what keeps the navigation DRY:
 > **The navbar holds routes. The archive holds state.**
 
 - The top navbar lists **global routes only**: Home, Archive.
-- Sections (Current Events, Politics, Education, History) are **not** routes.
-  They are a filter applied to the archive, expressed in the URL as
-  `?section=politics`.
+- Sections (Film & TV, Music, Literature, Visual Arts, Society, Tech & Internet)
+  are **not** routes. They are a filter applied to the archive, expressed in the
+  URL as `?section=literature`.
 - Sections are declared exactly once, in `SECTIONS` inside
-  `js/data/articles.js`. The archive chips and the footer's four section names
+  `js/data/articles.js`. The archive chips and the footer's six section names
   are generated from it, so no HTML file ever names a category.
 
-A fifth section is: one line in `SECTIONS`, one pair of raw tones (day and
+A seventh section is: one line in `SECTIONS`, one pair of raw tones (day and
 night) and one `[data-section]` line in `css/base/tokens.css`.
 
 ### Topics (tags)
 
-A section is one of four big areas and sets an issue's colour (Weeks 01 to 06
-sit in Education, Current Events, Politics, History, Politics, Current Events).
+A section is one of six big areas, chosen by what the piece IS (not by the order
+the course gave them), and sets an issue's colour. Since 2026-11-29: Film & TV
+(Weeks 06 and 07), Music (08), Literature (09 and 10), Visual Arts (03, 05 and
+11), Society (02 and 12), Tech & Internet (01 and 04). The sections used to be
+Current Events, Politics, Education and History, and several issues sat in a
+section that did not describe them.
 An issue also carries **topics**, as many as the piece earns (three to five is
 plenty): the forms it takes (Opinion, Satire, Humor, Confessions, Comics, Visual
-Essay, Cultural Reportage, Interactive) and what it looks at (Film Critique,
-Media Critique, Publicity, Pop Culture, Internet Culture, Urban Life, Labor,
-Technology, Archival, University Life, Culture, Literature). Topics have no
+Essay, Cultural Reportage, Poetry, Thriller, Interactive) and what it looks at (Film Critique,
+Media Critique, Publicity, Pop Culture, Urban Life, Labor, Archival, University
+Life, Culture). Topics have no
 colour of their own, and a topic never repeats the issue's own section.
 
 - The vocabulary is `TAGS` in `js/data/articles.js`: one line per topic
@@ -527,8 +533,8 @@ Literature) and the doors between Weeks 09 and 10 work. The title "Do Not Open"
 is the editor's, not the students': their file has none. axe-core was not run
 on it.
 
-Week 11 (the "Photo Gallery" of Session 11, Task 1; Task 2, the stolen painting,
-is not on the page yet) has the favourite-photo vote. It was tested against a
+Week 11 (the "Photo Gallery & a Stolen Painting" of Session 11: Task 1, the gallery,
+and Task 2, the painting and its news report) has the favourite-photo vote. It was tested against a
 fake Firestore that sits inside the page and applies the same rules as
 `firestore.rules`, so the real project was only read (the three collections
 answer 200) and nothing was written to it. Voting, changing (ONE batch, -1 and
@@ -542,8 +548,14 @@ every photo keeps its shape, and on wide screens all eight come out at one
 height; everything is visible with reduced motion, without JavaScript and with
 GSAP blocked; the lowest contrast is 5.31:1; the home page's tile and hero
 button, the shelf at six screen sizes, the Education count (3) and the doors
-between Weeks 10 and 11 work. The title "Photo Gallery" is the editor's, not the
-students'. The photos are not shown in the order they were taken (each row holds
+between Weeks 10 and 11 work. The title "Photo Gallery & a Stolen Painting" is the editor's, not the
+students'. Task 2 (added 2026-11-29) shows the generated painting at its own 452x808 (a
+screenshot, never enlarged; `w11-painting.webp`) and the news report word for word, slips
+included; a script compared the page's text with the .txt. Side by side from 62 rem,
+stacked below; nothing overflows from 390 to 1920 px, it is visible with reduced motion
+and without JavaScript, and the text keeps its contrast in both editions. The English
+prompt the task asks for is not on the page (the folder has no file with it) and the PDF
+is not in the repo. The photos are not shown in the order they were taken (each row holds
 one 16:9, one 9:16 and two 3:4 so the rows have the same height). A write to the
 real database (one vote and taking it back) has not been tried. axe-core was not
 run on it, and the earlier pages were not compared pixel by pixel (their files
@@ -571,5 +583,18 @@ students'. Week 12's lightbox is centred by its own stylesheet; the shared one
 corner of the window because the reset's `* { margin: 0 }` removes the dialog's
 own centring: known, not changed. axe-core was not run on Week 12, and the
 earlier pages were not compared pixel by pixel.
+Sections redrawn (2026-11-29): the twelve issues moved from Current Events /
+Politics / Education / History to Film & TV, Music, Literature, Visual Arts,
+Society and Tech & Internet. Tested in Chrome over `file://`: every article
+shows its new section in `<article>`, header and pill, with the new hue in both
+editions; the footer legend shows six names on one row from 768 px and three
+rows of two on a phone, with the right counts (2, 1, 2, 3, 2, 2); the archive's
+six section chips each filter to the right issues; no console warnings. The
+lowest contrast is 4.78:1 (the Literature pill at night, the same terracotta as
+before); the two new hues are 6.2:1 (petrol blue) and 6.7:1 (plum) or better on
+the day canvas and 7.9:1 or better at night. Week 03's colour bar now has six
+swatches. An own audit reports 1.2 and 1.0 on Weeks 01 and 06, which are the
+tweet avatars' gradients and Week 06's dark screen (it does not read forced
+colour schemes): pages not touched apart from their hue.
 Not yet tested: Safari, Firefox, a real touch device, the lock-screen controls
 of a real phone.

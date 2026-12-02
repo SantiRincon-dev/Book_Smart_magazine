@@ -153,7 +153,7 @@
     if (state.week !== 'all' && String(article.week) !== state.week) return false;
     if (!state.query.trim()) return true;
     var tagLabels = (article.tags || []).map(function (t) { return TAGS[t] ? TAGS[t].label : t; });
-    var haystack = BS.normalize([article.title, article.kicker, article.excerpt, article.author]
+    var haystack = BS.normalize([article.title, article.kicker, article.author]
       .concat(tagLabels, article.keywords || []).join(' '));
     // Every word must appear somewhere: "moon culture" narrows, it does not widen.
     return BS.normalize(state.query).split(/\s+/).every(function (word) { return haystack.indexOf(word) !== -1; });

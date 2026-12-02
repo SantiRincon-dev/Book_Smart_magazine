@@ -127,7 +127,8 @@
    * Builds one issue from a manifest entry. The home shelf and the archive
    * use it as is; the context (css/pages/) decides its size. Every tile has
    * the same parts in the same order: week numeral and section, cover on a
-   * mat, title, deck, credits.
+   * mat, title, credits (a deck under the title only if an entry has an
+   * `excerpt`; none has one since 2026-12-02).
    */
   BS.createTile = function (article, options) {
     options = options || {};
@@ -161,11 +162,10 @@
         })) : null,
       el('h3', { class: 'tile__title' },
         el('a', { href: BS.base + article.url }, article.title)),
-      el('p', { class: 'tile__deck' }, article.excerpt),
+      article.excerpt ? el('p', { class: 'tile__deck' }, article.excerpt) : null,
       el('p', { class: 'meta tile__credits' },
         el('span', {}, article.author),
-        el('time', { datetime: article.date }, BS.formatDateShort(article.date)),
-        el('span', {}, article.readingTime + ' '))
+        el('time', { datetime: article.date }, BS.formatDateShort(article.date)))
     );
   };
 
@@ -232,7 +232,7 @@
   /* ---------- Footer: the section legend and "back to top" ---------- */
 
   /**
-   * The four section names at the foot of every page (each in its own hue),
+   * The six section names at the foot of every page (each in its own hue),
    * generated from SECTIONS so the footer can never name a category the
    * manifest does not have. Each one is a deep link into the archive
    * (?section=key).

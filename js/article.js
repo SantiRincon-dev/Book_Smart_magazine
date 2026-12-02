@@ -456,9 +456,9 @@
           stat.hidden = false;
         });
         if (note) {
-          note.textContent = 'Counted with every reader, live. ' + (readers
+          note.textContent = readers
             ? readers + (readers === 1 ? ' reader has' : ' readers have') + ' ticked at least one.'
-            : 'Be the first to tick one.');
+            : 'Be the first to tick one.';
         }
       });
     }

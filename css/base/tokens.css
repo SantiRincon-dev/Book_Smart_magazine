@@ -45,13 +45,16 @@
   --grafito-soft:     #35353b;
   --grafito-muted:    #5a5a62;
 
-  /* The four section hues. Each has a deep tone for the day edition and a
+  /* The six section hues. Each has a deep tone for the day edition and a
      light tone for the night edition: the same colour, re-tuned so its text
-     stays legible on its own background (5:1 or more on the canvas). */
-  --terracota-day: #94412c;   --terracota-night: #d28a70;   /* Politics       */
-  --salvia-day:    #44603f;   --salvia-night:    #9db79a;   /* History        */
-  --indigo-day:    #3a4a96;   --indigo-night:    #9aa3dc;   /* Education      */
-  --ocre-day:      #725311;   --ocre-night:      #cca35c;   /* Current Events */
+     stays legible on its own background (5:1 or more on the canvas, on the
+     surfaces too). */
+  --terracota-day: #94412c;   --terracota-night: #d28a70;   /* Literature     */
+  --salvia-day:    #44603f;   --salvia-night:    #9db79a;   /* Tech & Internet*/
+  --indigo-day:    #3a4a96;   --indigo-night:    #9aa3dc;   /* Music          */
+  --ocre-day:      #725311;   --ocre-night:      #cca35c;   /* Society        */
+  --petroleo-day:  #1f5f66;   --petroleo-night:  #86c0c6;   /* Film & TV      */
+  --ciruela-day:   #7b3a69;   --ciruela-night:   #d39cc6;   /* Visual Arts    */
 
   color-scheme: light dark;
 
@@ -183,13 +186,15 @@
    SECTION SCOPE
    Anything that carries data-section (tiles, article pages, doors, pills,
    the footer legend, the filter chips) receives that section's colour as
-   --hue. A fifth section is one pair of raw tones above, one line here and
+   --hue. A seventh section is one pair of raw tones above, one line here and
    one line in SECTIONS (js/data/articles.js).
    ============================================================ */
-[data-section="current-events"] { --hue: light-dark(var(--ocre-day),      var(--ocre-night)); }
-[data-section="politics"]       { --hue: light-dark(var(--terracota-day), var(--terracota-night)); }
-[data-section="education"]      { --hue: light-dark(var(--indigo-day),    var(--indigo-night)); }
-[data-section="history"]        { --hue: light-dark(var(--salvia-day),    var(--salvia-night)); }
+[data-section="film-tv"]         { --hue: light-dark(var(--petroleo-day), var(--petroleo-night)); }
+[data-section="music"]           { --hue: light-dark(var(--indigo-day), var(--indigo-night)); }
+[data-section="literature"]      { --hue: light-dark(var(--terracota-day), var(--terracota-night)); }
+[data-section="visual-arts"]     { --hue: light-dark(var(--ciruela-day), var(--ciruela-night)); }
+[data-section="society"]         { --hue: light-dark(var(--ocre-day), var(--ocre-night)); }
+[data-section="tech-internet"]   { --hue: light-dark(var(--salvia-day), var(--salvia-night)); }
 
 /* A browser without light-dark() (older than 2024) would drop every colour
    above, so the same tokens are spelled out once more for it, by reference to
@@ -210,10 +215,12 @@
     --c-repost: var(--salvia-day);
     --c-share: var(--indigo-day);
   }
-  [data-section="current-events"] { --hue: var(--ocre-day); }
-  [data-section="politics"]       { --hue: var(--terracota-day); }
-  [data-section="education"]      { --hue: var(--indigo-day); }
-  [data-section="history"]        { --hue: var(--salvia-day); }
+  [data-section="film-tv"]         { --hue: var(--petroleo-day); }
+  [data-section="music"]           { --hue: var(--indigo-day); }
+  [data-section="literature"]      { --hue: var(--terracota-day); }
+  [data-section="visual-arts"]     { --hue: var(--ciruela-day); }
+  [data-section="society"]         { --hue: var(--ocre-day); }
+  [data-section="tech-internet"]   { --hue: var(--salvia-day); }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -230,10 +237,12 @@
       --c-repost: var(--salvia-night);
       --c-share: var(--indigo-night);
     }
-    :root:not([data-theme="light"]) [data-section="current-events"] { --hue: var(--ocre-night); }
-    :root:not([data-theme="light"]) [data-section="politics"]       { --hue: var(--terracota-night); }
-    :root:not([data-theme="light"]) [data-section="education"]      { --hue: var(--indigo-night); }
-    :root:not([data-theme="light"]) [data-section="history"]        { --hue: var(--salvia-night); }
+    :root:not([data-theme="light"]) [data-section="film-tv"]         { --hue: var(--petroleo-night); }
+    :root:not([data-theme="light"]) [data-section="music"]           { --hue: var(--indigo-night); }
+    :root:not([data-theme="light"]) [data-section="literature"]      { --hue: var(--terracota-night); }
+    :root:not([data-theme="light"]) [data-section="visual-arts"]     { --hue: var(--ciruela-night); }
+    :root:not([data-theme="light"]) [data-section="society"]         { --hue: var(--ocre-night); }
+    :root:not([data-theme="light"]) [data-section="tech-internet"]   { --hue: var(--salvia-night); }
   }
   :root[data-theme="dark"] {
     --c-bg: var(--carbon);
@@ -249,8 +258,10 @@
     --c-repost: var(--salvia-night);
     --c-share: var(--indigo-night);
   }
-  :root[data-theme="dark"] [data-section="current-events"] { --hue: var(--ocre-night); }
-  :root[data-theme="dark"] [data-section="politics"]       { --hue: var(--terracota-night); }
-  :root[data-theme="dark"] [data-section="education"]      { --hue: var(--indigo-night); }
-  :root[data-theme="dark"] [data-section="history"]        { --hue: var(--salvia-night); }
+  :root[data-theme="dark"] [data-section="film-tv"]         { --hue: var(--petroleo-night); }
+  :root[data-theme="dark"] [data-section="music"]           { --hue: var(--indigo-night); }
+  :root[data-theme="dark"] [data-section="literature"]      { --hue: var(--terracota-night); }
+  :root[data-theme="dark"] [data-section="visual-arts"]     { --hue: var(--ciruela-night); }
+  :root[data-theme="dark"] [data-section="society"]         { --hue: var(--ocre-night); }
+  :root[data-theme="dark"] [data-section="tech-internet"]   { --hue: var(--salvia-night); }
 }
