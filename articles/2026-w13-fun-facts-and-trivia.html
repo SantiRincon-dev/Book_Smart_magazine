@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun Facts &amp; Trivia - Book Smart</title>
+  <meta name="description" content="Twenty facts about the English language learned this semester, an English language trivia quiz and a general knowledge trivia quiz, made for Session 13.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fun Facts &amp; Trivia - Book Smart">
+  <meta property="og:description" content="Twenty facts about the English language learned this semester, an English language trivia quiz and a general knowledge trivia quiz, made for Session 13.">
+  <meta property="article:published_time" content="2026-11-26">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Fun Facts &amp; Trivia - Book Smart">
+  <meta name="twitter:description" content="Twenty facts about the English language learned this semester, an English language trivia quiz and a general knowledge trivia quiz, made for Session 13.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ecece9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18181a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+  <!-- Runs before the first paint, on every page:
+       1. applies a saved light/dark choice, so nobody sees a flash of the wrong one;
+       2. if the reader just clicked an issue, puts that issue's colour over the page
+          (the arriving half of the page transition, see css/components/curtain.css)
+          and flags the page as arriving, so its entrance waits for the curtain. -->
+  <script>
+    (function (d) {
+      try {
+        var t = localStorage.getItem('magazine:theme');
+        if (t === 'light' || t === 'dark') d.dataset.theme = t;
+      } catch (e) {}
+      try {
+        var n = JSON.parse(sessionStorage.getItem('bs:nav') || 'null');
+        sessionStorage.removeItem('bs:nav');
+        if (n && n.hue && Date.now() - n.t < 6000) {
+          var c = d.appendChild(document.createElement('div'));
+          c.className = 'curtain curtain--arriving';
+          c.setAttribute('aria-hidden', 'true');
+          c.style.backgroundColor = n.hue;
+          d.classList.add('is-arriving');
+        }
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+
+  <!-- Relative paths: this file sits one level below the project root.
+       This issue shares nothing live: it loads neither firebase-config.js nor
+       live.js. The two quizzes are checked in the reader's own browser
+       (js/article.js, initQuiz) and nothing is saved or sent. -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/issues/w13.css">
+  <script defer src="../js/vendor/gsap.min.js"></script>
+  <script defer src="../js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="../js/data/articles.js"></script>
+  <script defer src="../js/core.js"></script>
+  <script defer src="../js/article.js"></script>
+</head>
+<body data-base="../" data-issue="w13">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html">Book Smart</a>
+      <div class="site-header__tools">
+        <nav aria-label="Main">
+          <ul class="nav" role="list">
+            <li><a class="nav__link" href="../index.html">Home</a></li>
+            <li><a class="nav__link" href="../archive.html">Archive</a></li>
+          </ul>
+        </nav>
+        <button class="btn btn--ghost btn--icon" data-theme-toggle type="button" aria-label="Switch theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <article data-section="literature">
+
+      <!-- ============ ARTICLE HEADER ============
+           The issue's masthead (see docs/article-template.html).
+           THE TITLE "Fun Facts & Trivia" IS NOT THE STUDENTS': the session's folder has
+           none. It is the name the course checklist gives this part of the magazine
+           ("Fun facts + Language trivia"). To change it: the <title>, the og/twitter
+           titles, the h1 here and `title` in js/data/articles.js.
+           NO KICKER AND NO LEDE, on purpose: the students wrote neither, and since
+           2026-12-02 the magazine carries no lede the students did not write. -->
+      <header class="article-header" data-section="literature" data-week="13">
+        <div class="article-header__inner">
+          <p class="article-header__tags">
+            <span class="pill">Literature</span>
+            <span class="pill pill--neutral">Week 13</span>
+          </p>
+          <h1>Fun Facts &amp; Trivia</h1>
+          <p class="meta">
+            <span>Editorial Board</span>
+            <time datetime="2026-11-26">November 26, 2026</time>
+          </p>
+        </div>
+      </header>
+
+      <!-- ============ ARTICLE BODY ============
+           Session 13's task (requirements.txt): reflect on the semester with two
+           pieces. Task 1, a list of 20 things learned about the English language;
+           Task 2, two trivia quizzes of 10 questions each (English language, general
+           knowledge), with the answers "not immediately visible": at the bottom of
+           the page, in a smaller font.
+
+           EVERY WORD of the facts, the questions and the options is the students',
+           word for word from "sesión 13/task 1 and 2.txt", slips included: "musn't",
+           "something is though" (for tough), "it's actually depends", "a lots of",
+           the acute accent in "doesn´t" and "women´s", "be fired’’?", "Undeground",
+           "zurich", "Las vegas", "I was so scary", "but do he also change". Nothing
+           is corrected. Only the trailing spaces of their lines are dropped.
+
+           What is NOT theirs: the headings "Fun facts" (the checklist's name for
+           Task 1) and "Answers"; "General" in "General knowledge trivia quiz" (their
+           heading reads "knowledge trivia quiz"; the task calls it the general
+           knowledge trivia quiz); the numbers and the option letters (their file
+           numbers some questions, letters the options of five, and bullets the rest:
+           here every question is numbered by CSS and every option gets a letter so
+           the key can name it; the five lettered sets keep their own letters); the
+           instruction line of each quiz, the buttons and the answer key's layout.
+           Their file has four blocks of five facts and names one block of questions
+           "Paulo": the facts run 01 to 20 with no groups, and no name is shown.
+
+           THE ANSWERS: General knowledge 1-5 come from their own key ("Answers : B, C,
+           C, B, C"). English 1, 7 and 10 were confirmed by the user on 2026-12-02
+           (Request, Be sacked, "You get my brother to assisting you"). The other
+           twelve were not in their file and are the editor's (English 2-6, 8, 9;
+           General 6-10): change a `data-answer` and its line in the key together. -->
+      <div class="article-body prose">
+
+        <!-- ============ TASK 1: FUN FACTS ============
+             Twenty notes, numbered by CSS (css/issues/w13.css) so each item holds
+             only the students' words, in two columns on a wide screen (1-10 down
+             the left, 11-20 down the right). -->
+        <h2 id="fun-facts">Fun facts</h2>
+
+        <ol class="facts wide" role="list" aria-labelledby="fun-facts">
+          <li data-reveal>Shell doesn’t just mean the covering of a sea animal, it also means blowing up a place during a war.</li>
+          <li data-reveal>When you are using the linking word ‘despite’ you musn’t use ‘of’, instead, you can use “in spite of”.</li>
+          <li data-reveal>I learned that being conscientious doesn’t mean being aware of something. Instead, it describes someone who is careful and hard-working</li>
+          <li data-reveal>Professor Camilo taught us that the sound of a crowd and a lion is the same (a roar)</li>
+          <li data-reveal>When you see the word ‘hardly’, at first glance you might think it means that something is though, when it actually means almost not at all.</li>
+          <li data-reveal>I learned the proper rule about using the articles “a/an”. I was taught that you have to use “an” when next word starts with a vowel, however, that's not necessarily true because it’s actually depends on the first sound of the word (Vowel sound)</li>
+          <li data-reveal>I always think discuss has a direct translation with spanish, yet its meaning is completely different (Discutir instead conversar)</li>
+          <li data-reveal>This semester I have learned that one word can have different meanings depending on where you put the intonation. For example: “Close” can be a noun when you put more tone in the last part, on the other hand, it becomes a verb when the intonation is in the first.</li>
+          <li data-reveal>I acquire very formal ways to say basic words like “Question” to “Inquire” or “Bad” to “Negative”, etc.</li>
+          <li data-reveal>I have learned about various words based on sounds that I have never thought of, even in Spanish like rattle or hum.</li>
+          <li data-reveal>I learned that the word “raccoon” comes from a native american language.</li>
+          <li data-reveal>I also learned that “intoxicated” doesn´t mean you eat something toxic or rotten, it actually means that you drink a lot of alcohol.</li>
+          <li data-reveal>I have learned another way to write some sentences, the mystical "inversions" that change all the way of writing, but you usually use this in formal language, political speeches and when you want to be more dramatic.</li>
+          <li data-reveal>I picked up a new word “coup” that means when someone tries to take the power of a country in an illegal and violent way.</li>
+          <li data-reveal>I also learned that the word “DRAG” has a lots of uses for example when you want to say puff, when you want to move something, or in the pop culture when someone usually men wears highly decorated women´s clothes</li>
+          <li data-reveal>I have learned that when a mother has a baby, the period to take care of her baby and recover is called Maternity Leave, not licence.</li>
+          <li data-reveal>Just with a prefix in a word you can completely change its meaning. e.g., legal - illegal.</li>
+          <li data-reveal>I have discovered that football comes from China, a long, long time ago.</li>
+          <li data-reveal>Normally with quantities or measures there are two ways to say the same idea. e.g., This bottle contains two liters - It is a two-liter bottle.</li>
+          <li data-reveal>I have learned that a man who stays hidden and shoots from a long distance is called a sniper.</li>
+        </ol>
+
+        <!-- ============ TASK 2: THE TWO QUIZZES ============
+             Each quiz is a sheet: a <form data-quiz>. A question's options are a radiogroup
+             (native radios, so the arrow keys move between options) or, for the two
+             "Guess the word" questions, a text field. data-answer holds the right
+             letter (or word). The radios, the field and "Check my answers" ship
+             disabled: without a script there is nothing to check, and the key at the
+             bottom of the page still opens (it is a native <details>).
+             initQuiz (js/article.js) marks each question right or wrong, names the
+             right letter, and says "You got N of 10"; "Try again" clears the sheet. -->
+        <h2 id="quiz-english">English language trivia quiz</h2>
+
+        <form class="quiz wide" data-quiz aria-labelledby="quiz-english" novalidate data-reveal>
+          <p class="quiz__how">Choose one answer for each question, then press Check my answers.</p>
+          <ol class="quiz__list" role="list">
+
+            <li class="q" data-answer="C">
+              <p class="q__text" id="en-1-q">If you want to sound more formal in an email instead of saying "ask for," which verb from your notes should you use?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="en-1-q">
+                <label class="opt"><input type="radio" name="en-1" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">Inquire</span></label>
+                <label class="opt"><input type="radio" name="en-1" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">Commence</span></label>
+                <label class="opt"><input type="radio" name="en-1" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">Request</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="A">
+              <p class="q__text" id="en-2-q">In the context of conflict, what does the phrasal verb "break out" mean?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="en-2-q">
+                <label class="opt"><input type="radio" name="en-2" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">To suddenly start the war</span></label>
+                <label class="opt"><input type="radio" name="en-2" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">To remove a leader from power</span></label>
+                <label class="opt"><input type="radio" name="en-2" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">To admit defeat and stop fighting</span></label>
+                <label class="opt"><input type="radio" name="en-2" value="D" disabled><span class="opt__letter">D</span><span class="opt__text">To destroy a building with explosives</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="C">
+              <p class="q__text" id="en-3-q">Which word describes the high-pitched, sharp sound made by a snake or an angry cat?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="en-3-q">
+                <label class="opt"><input type="radio" name="en-3" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">Roar</span></label>
+                <label class="opt"><input type="radio" name="en-3" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">Hum</span></label>
+                <label class="opt"><input type="radio" name="en-3" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">Hiss</span></label>
+                <label class="opt"><input type="radio" name="en-3" value="D" disabled><span class="opt__letter">D</span><span class="opt__text">Slurp</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="D">
+              <p class="q__text" id="en-4-q">Which one describes a sudden, violent, and illegal seizure of power from a government?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="en-4-q">
+                <label class="opt"><input type="radio" name="en-4" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">Ceasefire</span></label>
+                <label class="opt"><input type="radio" name="en-4" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">Treaty</span></label>
+                <label class="opt"><input type="radio" name="en-4" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">Siege</span></label>
+                <label class="opt"><input type="radio" name="en-4" value="D" disabled><span class="opt__letter">D</span><span class="opt__text">Coup</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="B">
+              <p class="q__text" id="en-5-q">What sound do old wooden floors make when you step on them?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="en-5-q">
+                <label class="opt"><input type="radio" name="en-5" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">Slurp</span></label>
+                <label class="opt"><input type="radio" name="en-5" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">Creak</span></label>
+                <label class="opt"><input type="radio" name="en-5" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">Hoot</span></label>
+                <label class="opt"><input type="radio" name="en-5" value="D" disabled><span class="opt__letter">D</span><span class="opt__text">Drip</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="C">
+              <p class="q__text" id="en-6-q">What situation better fits with “assist”?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="en-6-q">
+                <label class="opt"><input type="radio" name="en-6" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">A thief has robbed my wallet</span></label>
+                <label class="opt"><input type="radio" name="en-6" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">I was so scary because of the movie</span></label>
+                <label class="opt"><input type="radio" name="en-6" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">I am trying to help you.</span></label>
+                <label class="opt"><input type="radio" name="en-6" value="D" disabled><span class="opt__letter">D</span><span class="opt__text">Are you going to be in the next class?</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="C">
+              <p class="q__text" id="en-7-q">What is the synonym in British English to “be fired’’?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="en-7-q">
+                <label class="opt"><input type="radio" name="en-7" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">Be off work</span></label>
+                <label class="opt"><input type="radio" name="en-7" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">Be made redundant</span></label>
+                <label class="opt"><input type="radio" name="en-7" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">Be sacked</span></label>
+                <label class="opt"><input type="radio" name="en-7" value="D" disabled><span class="opt__letter">D</span><span class="opt__text">Be happy</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="D">
+              <p class="q__text" id="en-8-q">What word is not homophone?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="en-8-q">
+                <label class="opt"><input type="radio" name="en-8" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">Ant-Aunt</span></label>
+                <label class="opt"><input type="radio" name="en-8" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">Ate-Eight</span></label>
+                <label class="opt"><input type="radio" name="en-8" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">Meat-Meet</span></label>
+                <label class="opt"><input type="radio" name="en-8" value="D" disabled><span class="opt__letter">D</span><span class="opt__text">Though-Tough</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="C">
+              <p class="q__text" id="en-9-q">What sentence is not an inversion?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="en-9-q">
+                <label class="opt"><input type="radio" name="en-9" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">Hardly had the train left the station when there was an explosion.</span></label>
+                <label class="opt"><input type="radio" name="en-9" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">Never has the country faced before such international pressure</span></label>
+                <label class="opt"><input type="radio" name="en-9" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">Not only the minister rejected the proposal, but do he also change its policy</span></label>
+                <label class="opt"><input type="radio" name="en-9" value="D" disabled><span class="opt__letter">D</span><span class="opt__text">Should you have any questions, feel free to let me know</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="B">
+              <p class="q__text" id="en-10-q">What choice is incorrect?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="en-10-q">
+                <label class="opt"><input type="radio" name="en-10" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">I get my hair cut</span></label>
+                <label class="opt"><input type="radio" name="en-10" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">You get my brother to assisting you</span></label>
+                <label class="opt"><input type="radio" name="en-10" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">The weather get me down</span></label>
+                <label class="opt"><input type="radio" name="en-10" value="D" disabled><span class="opt__letter">D</span><span class="opt__text">I got sacked last week</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+          </ol>
+          <div class="quiz__foot">
+            <button class="btn" type="submit" data-quiz-check disabled>Check my answers</button>
+            <button class="btn btn--ghost" type="button" data-quiz-reset hidden>Try again</button>
+            <p class="quiz__score" data-quiz-score role="status"></p>
+          </div>
+          <noscript><p class="quiz__note">Checking your answers needs JavaScript. The answers are at the bottom of the page.</p></noscript>
+        </form>
+
+        <h2 id="quiz-general">General knowledge trivia quiz</h2>
+
+        <form class="quiz wide" data-quiz aria-labelledby="quiz-general" novalidate data-reveal>
+          <p class="quiz__how">Choose one answer for each question and write the word in the last two, then press Check my answers.</p>
+          <ol class="quiz__list" role="list">
+
+            <!-- 1 to 5: the students lettered these options themselves ("A) ..."),
+                 so their letters are the ones shown. -->
+            <li class="q" data-answer="B">
+              <p class="q__text" id="gk-1-q">What is the standard term for the time off work granted to a mother to recover from childbirth and care for her newborn baby?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="gk-1-q">
+                <label class="opt"><input type="radio" name="gk-1" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">Maternity Licence</span></label>
+                <label class="opt"><input type="radio" name="gk-1" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">Maternity Leave</span></label>
+                <label class="opt"><input type="radio" name="gk-1" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">Recovery Break</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="C">
+              <p class="q__text" id="gk-2-q">What element can be attached to the beginning of a word to change its meaning (such as turning legal into illegal)?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="gk-2-q">
+                <label class="opt"><input type="radio" name="gk-2" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">Suffix</span></label>
+                <label class="opt"><input type="radio" name="gk-2" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">Infix</span></label>
+                <label class="opt"><input type="radio" name="gk-2" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">Prefix</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="C">
+              <p class="q__text" id="gk-3-q">Historical evidence shows that early forms of football (soccer) originated long ago in which country?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="gk-3-q">
+                <label class="opt"><input type="radio" name="gk-3" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">England</span></label>
+                <label class="opt"><input type="radio" name="gk-3" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">Brazil</span></label>
+                <label class="opt"><input type="radio" name="gk-3" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">China</span></label>
+                <label class="opt"><input type="radio" name="gk-3" value="D" disabled><span class="opt__letter">D</span><span class="opt__text">Greece</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="B">
+              <p class="q__text" id="gk-4-q">Which option correctly rephrases "This bottle contains two liters" using a compound modifier before the noun?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="gk-4-q">
+                <label class="opt"><input type="radio" name="gk-4" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">It is a two-liters bottle</span></label>
+                <label class="opt"><input type="radio" name="gk-4" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">It is a two-liter bottle</span></label>
+                <label class="opt"><input type="radio" name="gk-4" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">It is a bottle of two-liters</span></label>
+                <label class="opt"><input type="radio" name="gk-4" value="D" disabled><span class="opt__letter">D</span><span class="opt__text">It is two liters bottle</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="C">
+              <p class="q__text" id="gk-5-q">What is the term for a marksman who remains concealed and shoots targets from a long distance?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="gk-5-q">
+                <label class="opt"><input type="radio" name="gk-5" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">Scout</span></label>
+                <label class="opt"><input type="radio" name="gk-5" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">Vanguard</span></label>
+                <label class="opt"><input type="radio" name="gk-5" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">Sniper</span></label>
+                <label class="opt"><input type="radio" name="gk-5" value="D" disabled><span class="opt__letter">D</span><span class="opt__text">Sentry</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="A">
+              <p class="q__text" id="gk-6-q">In which city is the Oscars ceremony held every year?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="gk-6-q">
+                <label class="opt"><input type="radio" name="gk-6" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">Los Angeles</span></label>
+                <label class="opt"><input type="radio" name="gk-6" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">New York</span></label>
+                <label class="opt"><input type="radio" name="gk-6" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">San Francisco</span></label>
+                <label class="opt"><input type="radio" name="gk-6" value="D" disabled><span class="opt__letter">D</span><span class="opt__text">Las vegas</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="D">
+              <p class="q__text" id="gk-7-q">Where is the Kremlin?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="gk-7-q">
+                <label class="opt"><input type="radio" name="gk-7" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">Kazan</span></label>
+                <label class="opt"><input type="radio" name="gk-7" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">Kyiv</span></label>
+                <label class="opt"><input type="radio" name="gk-7" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">Saint Petersburg</span></label>
+                <label class="opt"><input type="radio" name="gk-7" value="D" disabled><span class="opt__letter">D</span><span class="opt__text">Moscow</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q" data-answer="C">
+              <p class="q__text" id="gk-8-q">Where was Achilles, hero of the Trojan war, fatally wounded?</p>
+              <div class="q__options" role="radiogroup" aria-labelledby="gk-8-q">
+                <label class="opt"><input type="radio" name="gk-8" value="A" disabled><span class="opt__letter">A</span><span class="opt__text">Sole</span></label>
+                <label class="opt"><input type="radio" name="gk-8" value="B" disabled><span class="opt__letter">B</span><span class="opt__text">Ankle</span></label>
+                <label class="opt"><input type="radio" name="gk-8" value="C" disabled><span class="opt__letter">C</span><span class="opt__text">Heel</span></label>
+                <label class="opt"><input type="radio" name="gk-8" value="D" disabled><span class="opt__letter">D</span><span class="opt__text">Toe</span></label>
+              </div>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <!-- 9 and 10: "Guess the word", three clues each, no options. The field
+                 accepts the word in any case, with or without "a"/"the". -->
+            <li class="q q--word" data-answer="Bunker">
+              <p class="q__text" id="gk-9-q">Guess the word…___________</p>
+              <ul class="q__clues" role="list">
+                <li>it’s where a leader hides during a crisis</li>
+                <li>An Undeground Shelter against bombs</li>
+                <li>Sand trap on a golf course</li>
+              </ul>
+              <label class="q__field">
+                <span class="q__field-label">Your word</span>
+                <input type="text" name="gk-9" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="gk-9-q" disabled>
+              </label>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+            <li class="q q--word" data-answer="FIFA">
+              <p class="q__text" id="gk-10-q">Guess the word…___________</p>
+              <ul class="q__clues" role="list">
+                <li>The headquarters are in zurich</li>
+                <li>Manage the world cup</li>
+                <li>EA sports game until 2023</li>
+              </ul>
+              <label class="q__field">
+                <span class="q__field-label">Your word</span>
+                <input type="text" name="gk-10" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="gk-10-q" disabled>
+              </label>
+              <p class="q__result" data-q-result hidden></p>
+            </li>
+
+          </ol>
+          <div class="quiz__foot">
+            <button class="btn" type="submit" data-quiz-check disabled>Check my answers</button>
+            <button class="btn btn--ghost" type="button" data-quiz-reset hidden>Try again</button>
+            <p class="quiz__score" data-quiz-score role="status"></p>
+          </div>
+          <noscript><p class="quiz__note">Checking your answers needs JavaScript. The answers are at the bottom of the page.</p></noscript>
+        </form>
+
+        <!-- ============ THE ANSWERS ============
+             At the bottom of the page, in a smaller font, closed until the reader
+             opens them (the task: "not immediately visible"). A native <details>,
+             so it opens with no script; for print it opens by itself (initQuiz). -->
+        <section class="answers wide" aria-labelledby="answers-title">
+          <h2 class="answers__title" id="answers-title">Answers</h2>
+          <details class="answers__box" data-quiz-key>
+            <summary><span class="answers__show">Show the answers</span><span class="answers__hide">Hide the answers</span></summary>
+            <div class="answers__cols">
+              <div class="answers__col">
+                <h3>English language trivia quiz</h3>
+                <ol class="answers__list" role="list">
+                  <li><b>C</b> Request</li>
+                  <li><b>A</b> To suddenly start the war</li>
+                  <li><b>C</b> Hiss</li>
+                  <li><b>D</b> Coup</li>
+                  <li><b>B</b> Creak</li>
+                  <li><b>C</b> I am trying to help you.</li>
+                  <li><b>C</b> Be sacked</li>
+                  <li><b>D</b> Though-Tough</li>
+                  <li><b>C</b> Not only the minister rejected the proposal, but do he also change its policy</li>
+                  <li><b>B</b> You get my brother to assisting you</li>
+                </ol>
+              </div>
+              <div class="answers__col">
+                <h3>General knowledge trivia quiz</h3>
+                <ol class="answers__list" role="list">
+                  <li><b>B</b> Maternity Leave</li>
+                  <li><b>C</b> Prefix</li>
+                  <li><b>C</b> China</li>
+                  <li><b>B</b> It is a two-liter bottle</li>
+                  <li><b>C</b> Sniper</li>
+                  <li><b>A</b> Los Angeles</li>
+                  <li><b>D</b> Moscow</li>
+                  <li><b>C</b> Heel</li>
+                  <li><b>Bunker</b></li>
+                  <li><b>FIFA</b></li>
+                </ol>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- The previous / next issue and the archive. Built by js/article.js from
+             the manifest, so publishing a new issue never means editing this one. -->
+        <nav class="article-nav" aria-label="Elsewhere" data-article-nav>
+          <noscript>
+            <a class="door" href="../archive.html">
+              <span class="door__top">Archive</span>
+              <span class="door__title">Every issue this semester</span>
+            </a>
+          </noscript>
+        </nav>
+
+      </div>
+    </article>
+  </main>
+
+  <!-- The footer is the same on every page. The section legend and the team's
+       names are generated by js/core.js from SECTIONS and TEAM in
+       js/data/articles.js: write the names there, not here. -->
+  <footer class="site-footer">
+    <nav class="legend" aria-label="Sections" data-legend>
+      <noscript><a class="legend__item" href="../archive.html"><span class="legend__name">Browse by section</span></a></noscript>
+    </nav>
+    <div class="container site-footer__inner">
+      <p class="site-footer__name">Book Smart</p>
+      <p class="site-footer__info">Intensive English III<br>Universidad Nacional de Colombia, Bogot&aacute;<br>Semester 2026-2</p>
+      <a class="site-footer__top" href="#top" data-top>Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

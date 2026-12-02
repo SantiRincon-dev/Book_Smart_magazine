@@ -70,7 +70,8 @@
     'urban-life':          { label: 'Urban Life' },
     labor:                 { label: 'Labor' },
     archival:              { label: 'Archival' },
-    'university-life':     { label: 'University Life' }
+    'university-life':     { label: 'University Life' },
+    language:              { label: 'Language' }           // words, grammar, how English works (Week 13)
   };
 
   /**
@@ -115,6 +116,25 @@
    *                                       that is much taller than its frame
    */
   var ARTICLES = [
+    {
+      id:      '2026-w13-fun-facts-and-trivia',
+      week:    13,
+      title:   'Fun Facts & Trivia',                  // not the students': their folder has no title (the course checklist calls this part "Fun facts + Language trivia")
+      kicker:  '',                                    // none: the students wrote no kicker
+      section: 'literature',
+      author:  'Editorial Board',
+      date:    '2026-11-26',
+      tags:    ['interactive', 'language', 'university-life', 'culture'],
+      keywords: ['fun facts', 'facts', 'trivia', 'quiz', 'quizzes', 'english', 'language', 'grammar', 'vocabulary',
+                 'words', 'false friends', 'inversions', 'homophones', 'intonation', 'prefix', 'general knowledge',
+                 'shell', 'despite', 'hardly', 'raccoon', 'coup', 'drag', 'sniper', 'maternity leave',
+                 'oscars', 'kremlin', 'achilles', 'bunker', 'fifa'],
+      cover:   'assets/img/articles/w13-cover.png',    // twelve words taken from the students' facts (tools/w13-cover.html)
+      thumb:   'assets/img/articles/thumbs/w13-cover.webp',
+      coverW:  1300, coverH: 780,
+      coverAlt:'A ruled sheet of paper with twelve English words from the facts set in large type: shell, despite, conscientious, roar, hardly, inquire, rattle, hum, raccoon, coup, drag and sniper.',
+      url:     'articles/2026-w13-fun-facts-and-trivia.html'
+    },
     {
       id:      '2026-w12-campus-stereotypes',
       week:    12,
@@ -334,12 +354,12 @@
 
     // ---- Template for the next assignment: copy, uncomment, fill in ----
     // {
-    //   id: '2026-w13-slug', week: 13, title: '', kicker: '',
+    //   id: '2026-w14-slug', week: 14, title: '', kicker: '',
     //   section: 'society',        // a key of SECTIONS above
-    //   author: '', date: '2026-11-26',
+    //   author: '', date: '2026-12-03',
     //   tags: ['opinion', 'humor'],   // keys of TAGS above: three to five
     //   cover: '', coverAlt: '',
-    //   url: 'articles/2026-w13-slug.html'
+    //   url: 'articles/2026-w14-slug.html'
     //   // optional: thumb, coverW, coverH, coverPosition (see the list above)
     // }
   ];

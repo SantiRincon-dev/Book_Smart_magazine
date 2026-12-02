@@ -449,10 +449,10 @@ revista/
 │   ├── core.js                 Shared: helpers, icons, theme, tile, transition
 │   ├── home.js                 Shelf, pinned pan, magnetic button
 │   ├── archive.js              Filters, search, sort, Flip
-│   └── article.js              Progress, reveals, doors, tweets, polls, lightbox
+│   └── article.js              Progress, reveals, doors, tweets, polls, lightbox, quizzes
 ├── firestore.rules             Security rules to publish in the Firebase console
 ├── docs/article-template.html  Copied for every new assignment
-└── tools/                      One-off generators (fonts, thumbnails, W01, W05 and W07 covers, W08 audio, W12 images)
+└── tools/                      One-off generators (fonts, thumbnails, W01, W05, W07, W09 and W13 covers, W08 audio, W12 images)
 ```
 
 ## Tools
@@ -468,6 +468,7 @@ Only needed when you change something they generate. They need Python 3.
 | `tools/w07-cover.html` | The source of Week 07's cover: four of the issue's own stills (one per list), never enlarged, side by side on a transparent background. Same two steps as the Week 01 cover. |
 | `tools/w09-cover.html` | The source of Week 09's cover: the issue's three pictures, never enlarged, in the frame they have in the other issues, the two landscapes stacked beside the portrait (the widths make both columns end together), on a transparent background. Screenshot it at 1300x780 with a transparent background, then run `make-thumbs.py`. |
 | `tools/w12-images.py` | Makes Week 12's three images from the students' two screenshots in `fotos y trabajo por sesión/sesión 12/`: a WebP copy of each piece at its real size (quality 94, so the small lettering stays crisp) and the cover, both pieces side by side at the smaller one's height on a transparent background. Then run `make-thumbs.py`. Needs `pillow`. |
+| `tools/w13-cover.html` | The source of Week 13's cover (the issue has no pictures): twelve words from the students' facts, in their order, set large on a ruled sheet with the Literature margin line. Unlike the other covers it is opaque paper, the same in both editions. Screenshot it at 1300x780, save it as `assets/img/articles/w13-cover.png`, then run `make-thumbs.py`. |
 | `tools/make-audio.py` | Copies Week 08's songs from the two session folders to `assets/audio/<slug>.mp3` under plain names, byte for byte; checks that a song found twice is the same file, and prints the size and length of each. Python 3 only. |
 | `tools/make-peaks.cjs` | Writes `js/data/audio.js` (length and waveform of every song in `assets/audio/`). Needs Node 24 and an installed Chrome or Edge, which decodes the MP3s; nothing to install. Run it again whenever a song is added or replaced. |
 
@@ -596,5 +597,28 @@ the day canvas and 7.9:1 or better at night. Week 03's colour bar now has six
 swatches. An own audit reports 1.2 and 1.0 on Weeks 01 and 06, which are the
 tweet avatars' gradients and Week 06's dark screen (it does not read forced
 colour schemes): pages not touched apart from their hue.
+Week 13 (the "Fun Facts & Trivia" of Session 13: twenty facts about English and
+two quizzes of ten questions) shares nothing live: it loads neither
+`firebase-config.js` nor `live.js`, and the quizzes are checked in the reader's
+browser (`initQuiz` in `js/article.js`); nothing is saved or sent. Tested in
+Chrome over `file://`: a script compared every fact, question, option and clue
+with `task 1 and 2.txt`, character for character (20 facts, 95 lines), slips
+included; all right gives 10 of 10, all wrong 0 with the right letter named
+under each question, a mix the exact score, an empty sheet 0 with "No answer.";
+"Try again" clears and unlocks the sheet and puts the focus back on the first
+question; the two "Guess the word" fields accept "bunker", " bunker ", "The
+Bunker" and "FIFA" and refuse "bunk" and "uefa"; the arrow keys move between
+options and Enter in a field checks the sheet; the answer key is closed at first,
+in a smaller font, agrees with every question's `data-answer`, and opens for
+print; without JavaScript the controls stay disabled and the key still opens;
+the result colours reach 4.5:1 or more in both editions (and the result is
+always said in words); nothing overflows from 320 to 1920 px; the home page's
+tile (its cover loses at most 4 px a side), hero button and the shelf at nine
+screen sizes, the archive (`?tag=language` shows only Week 13; the search finds
+"trivia", "raccoon", "kremlin") and the doors between Weeks 12 and 13 work; no
+console errors. The title "Fun Facts & Trivia", the headings "Fun facts" and
+"Answers", "General" in "General knowledge trivia quiz", the instructions and
+twelve of the twenty answers are the editor's, not the students'. axe-core was
+not run on it.
 Not yet tested: Safari, Firefox, a real touch device, the lock-screen controls
 of a real phone.

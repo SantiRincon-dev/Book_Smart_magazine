@@ -1,0 +1,363 @@
+/* ============================================================
+   WEEK 13: FUN FACTS & TRIVIA   (Literature, terracotta)
+   Session 13 closes the semester: the students looked back on what they learned
+   (Task 1, twenty facts about English) and wrote two quizzes (Task 2, English
+   language and general knowledge, ten questions each, the answers "not
+   immediately visible"). So the page reads like the last sheet of a course: a
+   page of notes, then two exam sheets, then the answer key at the foot, small.
+
+   - THE FACTS are a numbered list in two columns on a wide screen (01-10 down
+     the left, 11-20 down the right), the number in the sign face and the hue,
+     fine rules between them (the same idea as Week 06's clichés). The numbers
+     are a CSS counter: each item holds only the students' words.
+   - EACH QUIZ is a sheet: the surface tone, a hairline frame and the hue as one
+     line across the top (as every framed figure of the magazine). Questions are
+     numbered by a counter; the options are bordered rows with a round radio and
+     their letter, in as many columns as fit (one on a phone).
+   - AFTER "Check my answers" (js/article.js, initQuiz) the right option turns
+     sage (--ok) with a tick; a wrong choice keeps the hue with a dashed border;
+     each question says so in words under its options ("Correct." / "Not quite.
+     The answer is C."), so the result never depends on colour alone.
+   - THE ANSWERS sit at the bottom in --fs-sm behind a native <details>, styled
+     as the ghost button of Week 07's "Show the answer".
+
+   What stays as in every issue: the standard header (numeral, rule, title
+   entrance), the scroll reveals (each fact and each sheet is data-reveal), the
+   doors. Scoped by [data-issue="w13"] on <body>. Every rule lives in @layer
+   pages, which beats the layout and components layers, so what .prose > .wide
+   places is set again here.
+   ============================================================ */
+
+@layer pages {
+
+[data-issue="w13"] {
+  --sheet-w: 60rem;           /* the one width of the body: facts, both sheets, the key */
+  --ok: var(--c-repost);      /* sage: right */
+  --no: var(--c-like);        /* terracotta: wrong (the section's own hue) */
+}
+
+/* ---------- TASK 1: the facts ---------- */
+[data-issue="w13"] .prose > .facts {
+  width: min(var(--sheet-w), 100% - var(--gutter) * 2);
+  counter-reset: fact;
+  columns: 2 26rem;
+  column-gap: var(--space-8);
+  margin-block: var(--space-6) 0;
+  border-block-start: var(--rule-accent) solid var(--hue);
+}
+[data-issue="w13"] .facts > li {
+  counter-increment: fact;
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  padding-block: var(--space-5);
+  border-block-end: var(--hairline) solid var(--c-line);
+  line-height: var(--lh-text);
+  break-inside: avoid;
+}
+[data-issue="w13"] .facts > li::before {
+  content: counter(fact, decimal-leading-zero);
+  font-family: var(--font-display);
+  font-size: var(--fs-tile);
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  font-variant-numeric: lining-nums;
+  line-height: 0.8;
+  color: var(--hue);
+}
+
+/* ---------- TASK 2: the sheets ---------- */
+[data-issue="w13"] .prose > .quiz {
+  width: min(var(--sheet-w), 100% - var(--gutter) * 2);
+  margin-block: var(--space-6) 0;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background-color: var(--c-surface);
+  border: var(--hairline) solid var(--c-line);
+  border-block-start: var(--rule-accent) solid var(--hue);
+  box-shadow: inset 0 1px 0 var(--c-edge);
+}
+[data-issue="w13"] .quiz__how {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  font-stretch: var(--stretch-ui);
+  line-height: 1.35;
+  color: var(--c-text-muted);
+}
+[data-issue="w13"] .quiz__list { counter-reset: q; }
+
+/* One question: its number on the left, the rest in the column beside it. */
+[data-issue="w13"] .q {
+  counter-increment: q;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: var(--space-4);
+  row-gap: var(--space-4);
+  padding-block: var(--space-6);
+  border-block-end: var(--hairline) solid var(--c-line);
+}
+[data-issue="w13"] .q::before {
+  content: counter(q);
+  grid-row: 1 / span 4;
+  font-family: var(--font-display);
+  font-size: var(--fs-tile);
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  font-variant-numeric: lining-nums;
+  line-height: 0.8;
+  color: var(--hue);
+}
+[data-issue="w13"] .q > * { grid-column: 2; margin: 0; }
+[data-issue="w13"] .q__text {
+  font-size: var(--fs-base);
+  font-weight: 500;
+  line-height: var(--lh-snug);
+}
+
+/* The options: bordered rows, as many columns as fit. */
+[data-issue="w13"] .q__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-2);
+}
+[data-issue="w13"] .opt {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--c-bg);
+  border: var(--hairline) solid var(--c-line);
+  cursor: pointer;
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+[data-issue="w13"] .opt:has(input:disabled) { cursor: default; }
+[data-issue="w13"] .opt:hover:not(:has(input:disabled)) { border-color: var(--hue); }
+[data-issue="w13"] .opt:has(input:checked) {
+  border-color: var(--hue);
+  background-color: color-mix(in srgb, var(--hue) 9%, var(--c-bg));
+}
+[data-issue="w13"] .opt:has(input:focus-visible) { outline: 2px solid var(--c-text); outline-offset: 2px; }
+
+/* The radio itself, drawn: a ring that fills with the hue. Still a native
+   radio, so the keyboard, the label and the screen reader work as usual. */
+[data-issue="w13"] .opt input {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  background-color: var(--c-bg);
+  border: 2px solid var(--c-border);
+  border-radius: 50%;
+}
+[data-issue="w13"] .opt input::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background-color: var(--hue);
+  transform: scale(0);
+  transition: transform var(--t-fast);
+}
+[data-issue="w13"] .opt input:checked { border-color: var(--hue); }
+[data-issue="w13"] .opt input:checked::before { transform: scale(1); }
+[data-issue="w13"] .opt input:focus-visible { outline: none; }
+[data-issue="w13"] .opt__letter {
+  min-width: 1ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-ui);
+  font-weight: 800;
+  font-stretch: var(--stretch-ui);
+  color: var(--c-text-muted);
+}
+[data-issue="w13"] .opt__text {
+  font-size: var(--fs-deck);
+  line-height: 1.35;
+}
+
+/* "Guess the word": the three clues, then the field. */
+[data-issue="w13"] .q__clues {
+  display: grid;
+  gap: var(--space-1);
+  padding-inline-start: var(--space-4);
+  border-inline-start: var(--rule-accent) solid var(--c-line);
+  font-size: var(--fs-deck);
+  line-height: 1.45;
+  color: var(--c-text-soft);
+}
+[data-issue="w13"] .q__field { display: grid; justify-items: start; gap: var(--space-2); }
+[data-issue="w13"] .q__field-label {
+  font-family: var(--font-display);
+  font-size: var(--fs-pill);
+  font-weight: 700;
+  font-stretch: var(--stretch-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+[data-issue="w13"] .q__field input {
+  width: min(100%, 18rem);
+  min-height: 3rem;
+  padding: 0.6rem 0.9rem;
+  font-family: var(--font-text);
+  font-size: var(--fs-base);
+  color: var(--c-text);
+  background-color: var(--c-bg);
+  border: var(--hairline) solid var(--c-border);
+  border-block-end: var(--rule-accent) solid var(--hue);
+  border-radius: 0;
+}
+[data-issue="w13"] .q__field input:focus-visible { outline: 2px solid var(--c-text); outline-offset: 2px; }
+[data-issue="w13"] .q__field input:disabled { opacity: 0.7; }
+
+/* ---------- After "Check my answers" ---------- */
+/* .q in front: these must beat ".opt:has(input:checked)" above, so a right
+   answer the reader chose turns sage too. */
+[data-issue="w13"] .q .opt.is-answer {
+  border-color: var(--ok);
+  background-color: color-mix(in srgb, var(--ok) 13%, var(--c-bg));
+}
+[data-issue="w13"] .q .opt.is-answer .opt__letter { color: var(--ok); }
+[data-issue="w13"] .q .opt.is-answer input:checked { border-color: var(--ok); }
+[data-issue="w13"] .q .opt.is-answer input:checked::before { background-color: var(--ok); }
+[data-issue="w13"] .q .opt.is-wrong { border-style: dashed; border-color: var(--no); }
+[data-issue="w13"] .q[data-result="right"] .q__field input { border-color: var(--ok); border-block-end-color: var(--ok); }
+[data-issue="w13"] .q[data-result="wrong"] .q__field input { border-style: dashed; border-color: var(--no); }
+[data-issue="w13"] .q__result {
+  font-family: var(--font-display);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  font-stretch: var(--stretch-ui);
+  line-height: 1.35;
+  color: var(--c-text);
+}
+[data-issue="w13"] .q[data-result="right"] .q__result { color: var(--ok); }
+[data-issue="w13"] .q[data-result="right"] .q__result::before { content: "✓\00a0" / ""; }
+[data-issue="w13"] .q[data-result="wrong"] .q__result::before { content: "✗\00a0" / ""; color: var(--no); }
+
+/* The foot of a sheet: the two buttons and the score. */
+[data-issue="w13"] .quiz__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+  margin-block-start: var(--space-6);
+}
+[data-issue="w13"] .quiz__foot .btn:disabled { opacity: 0.5; cursor: default; }
+[data-issue="w13"] .quiz__score {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  line-height: 1;
+  color: var(--hue);
+}
+[data-issue="w13"] .quiz__score:empty { display: none; }
+[data-issue="w13"] .quiz__note {
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+
+/* ---------- The answers, at the foot of the page ---------- */
+[data-issue="w13"] .prose > .answers {
+  width: min(var(--sheet-w), 100% - var(--gutter) * 2);
+  margin-block: var(--space-9) 0;
+  padding-block-start: var(--space-6);
+  border-block-start: var(--rule) solid var(--c-line);
+}
+[data-issue="w13"] .answers__title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-tile);
+}
+[data-issue="w13"] .answers__box[open] > summary { margin-block-end: var(--space-5); }
+[data-issue="w13"] .answers__box > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.85rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  font-stretch: var(--stretch-ui);
+  line-height: 1;
+  color: var(--c-text);
+  background-color: transparent;
+  border: var(--rule) solid var(--c-border);
+  cursor: pointer;
+  list-style: none;
+  transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+[data-issue="w13"] .answers__box > summary::-webkit-details-marker { display: none; }
+[data-issue="w13"] .answers__box > summary:hover {
+  color: var(--c-bg);
+  background-color: var(--c-text);
+  border-color: var(--c-text);
+}
+[data-issue="w13"] .answers__box > summary:focus-visible { outline: 2px solid var(--c-text); outline-offset: 3px; }
+[data-issue="w13"] .answers__hide { display: none; }
+[data-issue="w13"] .answers__box[open] .answers__show { display: none; }
+[data-issue="w13"] .answers__box[open] .answers__hide { display: inline; }
+
+[data-issue="w13"] .answers__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-6) var(--space-8);
+  width: 100%;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--c-text-soft);
+}
+[data-issue="w13"] .answers__col h3 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  font-stretch: var(--stretch-ui);
+  line-height: 1.3;
+  color: var(--c-text);
+}
+[data-issue="w13"] .answers__list { counter-reset: key; display: grid; gap: var(--space-1); }
+[data-issue="w13"] .answers__list > li {
+  counter-increment: key;
+  padding-inline-start: 2rem;
+  text-indent: -2rem;
+}
+[data-issue="w13"] .answers__list > li::before {
+  content: counter(key) ".";
+  display: inline-block;
+  width: 2rem;
+  text-indent: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--c-text-muted);
+}
+[data-issue="w13"] .answers__list b {
+  margin-inline-end: 0.5ch;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--hue);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 40rem) {
+  [data-issue="w13"] .facts > li { grid-template-columns: 2.75rem minmax(0, 1fr); gap: var(--space-3); }
+  [data-issue="w13"] .q { grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: var(--space-3); }
+}
+
+/* ---------- Print: the sheets as paper, the key open (initQuiz opens it) ---------- */
+@media print {
+  [data-issue="w13"] .quiz__foot,
+  [data-issue="w13"] .answers__box > summary { display: none; }
+  [data-issue="w13"] .prose > .quiz { box-shadow: none; break-inside: auto; }
+  [data-issue="w13"] .q { break-inside: avoid; }
+}
+
+} /* @layer pages */

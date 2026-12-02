@@ -4,9 +4,10 @@
  *  - the reading-progress bar and the one-time reveal of figures,
  *  - the previous / next doors at the end, generated from the manifest,
  *  - the interactive blocks some issues carry: mock-tweet reactions (Week 01),
- *    the old-vs-new polls (Week 04), the tick-list of clichés (Week 06) and the
- *    optional gallery lightbox. The first three are shared with every reader
- *    through js/live.js (Firebase) and fall back to this browser alone.
+ *    the old-vs-new polls (Week 04), the tick-list of clichés (Week 06), the
+ *    optional gallery lightbox and the two quizzes of Week 13. The first three
+ *    are shared with every reader through js/live.js (Firebase) and fall back
+ *    to this browser alone; the quizzes stay in the reader's browser.
  *
  * Each part looks for its own markup and does nothing when it is not there,
  * so one script serves every article. (The header's entrance is plain CSS, see
@@ -507,11 +508,105 @@
     dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
   }
 
+  /* ---------- Quizzes (Week 13) ----------
+     A sheet is a <form data-quiz>. Each question (.q) carries data-answer: the
+     right letter for its radios, or the word for a "Guess the word" field. The
+     controls ship disabled in the HTML (nothing can be checked without a
+     script); this switches them on. "Check my answers" marks every question
+     right or wrong IN WORDS (not by colour alone), names the right letter or
+     word, and gives the score; "Try again" clears the sheet. Nothing is saved
+     or sent anywhere. The answer key at the foot of the page is a native
+     <details>; for print it is opened, and closed again afterwards. */
+  function initQuiz() {
+    var forms = $$('[data-quiz]');
+    if (!forms.length) return;
+
+    // "Bunker", " bunker ", "a bunker" and "BUNKER" are all the same word.
+    function norm(text) {
+      return String(text || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/[^a-z0-9]+/g, ' ').trim().replace(/^(a|an|the) /, '');
+    }
+
+    forms.forEach(function (form) {
+      var questions = $$('.q', form);
+      var controls = $$('input', form);
+      var check = $('[data-quiz-check]', form);
+      var reset = $('[data-quiz-reset]', form);
+      var score = $('[data-quiz-score]', form);
+
+      function setEnabled(on) {
+        controls.forEach(function (control) { control.disabled = !on; });
+      }
+
+      function grade() {
+        var right = 0;
+        questions.forEach(function (q) {
+          var answer = q.getAttribute('data-answer');
+          var result = $('[data-q-result]', q);
+          var field = $('input[type="text"]', q);
+          var ok, message;
+          if (field) {
+            ok = norm(field.value) !== '' && norm(field.value) === norm(answer);
+            message = ok ? 'Correct.' : (norm(field.value) ? 'Not quite. ' : 'No answer. ') + 'The word is ' + answer + '.';
+          } else {
+            var chosen = $('input:checked', q);
+            ok = !!chosen && chosen.value === answer;
+            $$('.opt', q).forEach(function (option) {
+              var input = $('input', option);
+              option.classList.toggle('is-answer', input.value === answer);
+              option.classList.toggle('is-wrong', input.checked && input.value !== answer);
+            });
+            message = ok ? 'Correct.' : (chosen ? 'Not quite. ' : 'No answer. ') + 'The answer is ' + answer + '.';
+          }
+          q.setAttribute('data-result', ok ? 'right' : 'wrong');
+          if (result) { result.textContent = message; result.hidden = false; }
+          if (ok) right += 1;
+        });
+        setEnabled(false);
+        if (score) score.textContent = 'You got ' + right + ' of ' + questions.length;
+        // The focused button is about to disappear: hand the focus to "Try again".
+        if (check) check.hidden = true;
+        if (reset) { reset.hidden = false; reset.focus({ preventScroll: true }); }
+      }
+
+      function clear() {
+        questions.forEach(function (q) {
+          q.removeAttribute('data-result');
+          var result = $('[data-q-result]', q);
+          if (result) { result.textContent = ''; result.hidden = true; }
+          $$('.opt', q).forEach(function (option) { option.classList.remove('is-answer', 'is-wrong'); });
+        });
+        controls.forEach(function (control) {
+          if (control.type === 'radio') control.checked = false;
+          else control.value = '';
+        });
+        setEnabled(true);
+        if (score) score.textContent = '';
+        if (reset) reset.hidden = true;
+        if (check) check.hidden = false;
+        if (controls[0]) controls[0].focus();     // back to the first question
+      }
+
+      setEnabled(true);
+      if (check) check.disabled = false;
+      form.addEventListener('submit', function (event) { event.preventDefault(); grade(); });
+      if (reset) reset.addEventListener('click', clear);
+    });
+
+    var key = $('[data-quiz-key]');
+    if (key) {
+      var wasOpen = false;
+      window.addEventListener('beforeprint', function () { wasOpen = key.open; key.open = true; });
+      window.addEventListener('afterprint', function () { key.open = wasOpen; });
+    }
+  }
+
   initScrollMotion();
   initDoors();
   initTweets();
   initPolls();
   initChecklist();
   initLightbox();
+  initQuiz();
   ready.then(function () { if (BS.hasGsap) window.ScrollTrigger.refresh(); });
 })();

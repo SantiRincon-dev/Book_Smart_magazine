@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- Source of assets/img/articles/w13-cover.png, the card of Week 13 on the shelf
+     and in the archive. The issue has no pictures (the students wrote facts and
+     quizzes), so the cover is typography: twelve words taken from the students'
+     own facts (Task 1), in their order, set large on a ruled sheet with the
+     terracotta margin line of the Literature section. No word is the editor's.
+     The sheet is opaque paper, so it reads the same on the tile's mat in either
+     theme. Render it with a 1300x780 screenshot (for example
+     Page.captureScreenshot in the DevTools protocol), then run
+     tools/make-thumbs.py to refresh the thumbnail. -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>Week 13 cover</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    html, body { margin: 0; }
+    body {
+      width: 1300px;
+      height: 780px;
+      --rule-y: 11px;                     /* puts each rule 6 px under a line of words (measured) */
+      overflow: hidden;
+      background-color: var(--c-surface);
+      /* The ruling of an exam sheet: a hairline every 124 px (one per line of
+         words, just under their baseline), and the margin line in the
+         section's hue. */
+      background-image:
+        linear-gradient(to right, transparent 118px, var(--hue) 118px, var(--hue) 121px, transparent 121px),
+        repeating-linear-gradient(to bottom, transparent 0 123px, var(--c-line) 123px 124px);
+      background-position: 0 0, 0 var(--rule-y);
+    }
+    /* No film grain on a cover. */
+    body::before, body::after { content: none; }
+
+    .words {
+      margin: 0;
+      padding: 30px 56px 0 158px;
+      font-family: var(--font-display);
+      font-size: 134px;
+      font-weight: 800;
+      font-stretch: var(--stretch-display);
+      line-height: 124px;                 /* one word line per ruled line */
+      letter-spacing: -0.01em;
+      color: var(--c-text);
+    }
+    .words span { white-space: nowrap; }
+    .words span:nth-child(3n + 2) { color: var(--hue); }
+  </style>
+</head>
+<body data-section="literature">
+  <p class="words">
+    <span>shell</span> <span>despite</span> <span>conscientious</span> <span>roar</span>
+    <span>hardly</span> <span>inquire</span> <span>rattle</span> <span>hum</span>
+    <span>raccoon</span> <span>coup</span> <span>drag</span> <span>sniper</span>
+  </p>
+</body>
+</html>
